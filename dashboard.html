@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faith & Favour Motors - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a2b47;
+            --primary-light: #2a3b57;
+            --secondary: #d4af37;
+            --secondary-light: #e4bf57;
+            --accent: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --border-radius: 12px;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7f9;
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Login Section */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1493238792000-8113da705763?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 43, 71, 0.85);
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            position: relative;
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-logo .logo {
+            width: 70px;
+            height: 70px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .login-logo h2 {
+            color: var(--primary);
+            margin-top: 0.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .login-error {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .login-btn:hover {
+            background: var(--primary-light);
+        }
+        
+        .guest-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--primary);
+            color: white;
+            transition: var(--transition);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-header h2 {
+            font-size: 1.4rem;
+            margin-left: 12px;
+            font-weight: 600;
+        }
+        
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .sidebar-menu {
+            padding: 1.5rem 0;
+        }
+        
+        .menu-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+        
+        .menu-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--secondary);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .menu-item i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        /* Top Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: 600;
+        }
+        
+        .user-role {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        
+        .logout-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Dashboard Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            font-size: 1.8rem;
+        }
+        
+        .appointments-icon { background: rgba(52, 152, 219, 0.15); color: #3498db; }
+        .posts-icon { background: rgba(46, 204, 113, 0.15); color: #2ecc71; }
+        .users-icon { background: rgba(155, 89, 182, 0.15); color: #9b59b6; }
+        .messages-icon { background: rgba(241, 196, 15, 0.15); color: #f1c40f; }
+        
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+        
+        .stat-info p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        /* Content Panels */
+        .content-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .panel-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        .panel-actions button {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary-light);
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        th {
+            background: var(--gray-100);
+            font-weight: 600;
+            color: var(--gray-700);
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: var(--gray-100);
+        }
+        
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-success {
+            background: rgba(40, 167, 69, 0.15);
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--warning);
+        }
+        
+        .badge-danger {
+            background: rgba(220, 53, 69, 0.15);
+            color: var(--danger);
+        }
+        
+        .badge-info {
+            background: rgba(23, 162, 184, 0.15);
+            color: #17a2b8;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-buttons button {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-edit {
+            background: rgba(255, 193, 7, 0.15);
+            color: var(--warning);
+        }
+        
+        .btn-delete {
+            background: rgba(220, 53, 69, 0.15);
+            color: var(--danger);
+        }
+        
+        .btn-view {
+            background: rgba(52, 152, 219, 0.15);
+            color: #3498db;
+        }
+        
+        /* Forms */
+        .form-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .form-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .form-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .close-form {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray-600);
+            transition: var(--transition);
+        }
+        
+        .close-form:hover {
+            color: var(--danger);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 43, 71, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1.2rem;
+            left: 1.2rem;
+            z-index: 1001;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray-500);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+        
+        /* Security Status */
+        .security-status {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: var(--success);
+            font-weight: 500;
+        }
+        
+        .security-status i {
+            margin-right: 10px;
+        }
+        
+        /* Confirmation Dialog */
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .confirmation-dialog.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dialog-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dialog-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .dialog-header h3 {
+            color: var(--dark);
+            font-size: 1.4rem;
+        }
+        
+        .dialog-body {
+            margin-bottom: 2rem;
+            color: var(--gray-700);
+        }
+        
+        .dialog-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 250px;
+            }
+            
+            .main-content {
+                margin-left: 250px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 260px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .panel-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .panel-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .login-box {
+                padding: 2rem 1.5rem;
+            }
+            
+            .content-panel {
+                padding: 1.5rem;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .visible {
+            display: block;
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+        
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 40px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+        }
+        
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            background: white;
+            min-width: 150px;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 0.5rem;
+        }
+        
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-300);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .pagination button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="login-section" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <div class="logo">FFM</div>
+                <h2>Faith & Favour Motors</h2>
+            </div>
+            <div id="login-error" class="login-error">
+                Invalid username or password.
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your username" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="off" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <p class="guest-note">
+                For demonstration: Use <strong>admin/admin</strong> or <strong>guest/guest</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="dashboard-container hidden">
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">FFM</div>
+                <h2>Faith & Favour Motors</h2>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-panel="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-panel="appointments">
+                    <i class="fas fa-calendar-check"></i>
+                    <span class="menu-text">Appointments</span>
+                </a>
+                <a href="#" class="menu-item" data-panel="posts">
+                    <i class="fas fa-newspaper"></i>
+                    <span class="menu-text">Posts</span>
+                </a>
+                <a href="#" class="menu-item" data-panel="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span class="menu-text">Messages</span>
+                </a>
+                <a href="#" class="menu-item" data-panel="users">
+                    <i class="fas fa-users"></i>
+                    <span class="menu-text">Users</span>
+                </a>
+                <a href="#" class="menu-item" data-panel="settings">
+                    <i class="fas fa-cog"></i>
+                    <span class="menu-text">Settings</span>
+                </a>
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-globe"></i>
+                    <span class="menu-text">View Website</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <div class="top-header">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name" id="user-name">Administrator</div>
+                        <div class="user-role" id="user-role">Admin</div>
+                    </div>
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Security Status -->
+            <div class="security-status">
+                <i class="fas fa-shield-alt"></i>
+                <span>All systems secure. Data is encrypted and backed up.</span>
+            </div>
+
+            <!-- Dashboard Overview -->
+            <div id="dashboard-panel" class="content-panel">
+                <div class="panel-header">
+                    <h3>Dashboard Overview</h3>
+                    <div class="panel-actions">
+                        <button class="btn-secondary" id="refresh-data">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon appointments-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="appointments-count">0</h3>
+                            <p>Appointments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon posts-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="posts-count">0</h3>
+                            <p>Posts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon users-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="users-count">0</h3>
+                            <p>Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon messages-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="messages-count">0</h3>
+                            <p>Messages</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 style="margin: 2rem 0 1rem 0; font-weight: 600;">Recent Appointments</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-appointments">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointments Panel -->
+            <div id="appointments-panel" class="content-panel hidden">
+                <div class="panel-header">
+                    <h3>Appointments</h3>
+                    <div class="panel-actions">
+                        <button class="btn-primary" id="export-appointments">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn-secondary" id="add-appointment-btn">
+                            <i class="fas fa-plus"></i> New Appointment
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Search and Filter -->
+                <div class="search-filter">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="appointment-search" placeholder="Search appointments...">
+                    </div>
+                    <select class="filter-select" id="status-filter">
+                        <option value="">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Service</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-tbody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination" id="appointments-pagination">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Posts Panel -->
+            <div id="posts-panel" class="content-panel hidden">
+                <div class="panel-header">
+                    <h3>Posts</h3>
+                    <div class="panel-actions">
+                        <button class="btn-primary" id="add-post-btn">
+                            <i class="fas fa-plus"></i> Add Post
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Content</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posts-tbody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Messages Panel -->
+            <div id="messages-panel" class="content-panel hidden">
+                <div class="panel-header">
+                    <h3>Messages</h3>
+                    <div class="panel-actions">
+                        <button class="btn-primary">
+                            <i class="fas fa-inbox"></i> Mark All as Read
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>From</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-tbody">
+                            <tr>
+                                <td colspan="5">
+                                    <div class="empty-state">
+                                        <i class="fas fa-envelope-open"></i>
+                                        <p>No messages yet</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Panel -->
+            <div id="users-panel" class="content-panel hidden">
+                <div class="panel-header">
+                    <h3>Users</h3>
+                    <div class="panel-actions">
+                        <button class="btn-primary" id="add-user-btn">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div id="settings-panel" class="content-panel hidden">
+                <div class="panel-header">
+                    <h3>Settings</h3>
+                </div>
+                <div class="form-group">
+                    <label for="theme-select">Theme</label>
+                    <select id="theme-select" class="form-control">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="auto">Auto (System)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notifications">Email Notifications</label>
+                    <div>
+                        <input type="checkbox" id="notifications" checked> 
+                        <label for="notifications">Receive email notifications</label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-secondary">Cancel</button>
+                    <button class="btn-primary">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Dialog -->
+    <div class="confirmation-dialog" id="confirmation-dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h3 id="dialog-title">Confirm Action</h3>
+            </div>
+            <div class="dialog-body" id="dialog-message">
+                Are you sure you want to perform this action?
+            </div>
+            <div class="dialog-footer">
+                <button class="btn-secondary" id="dialog-cancel">Cancel</button>
+                <button class="btn-primary" id="dialog-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Post Form -->
+    <div id="post-form-overlay" class="form-overlay">
+        <div class="form-container">
+            <div class="form-header">
+                <h3 id="post-form-title">Add Post</h3>
+                <button class="close-form">&times;</button>
+            </div>
+            <form id="post-form">
+                <div class="form-group">
+                    <label for="post-title">Title</label>
+                    <input type="text" id="post-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="post-content">Content</label>
+                    <textarea id="post-content" class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="post-status">Status</label>
+                    <select id="post-status" class="form-control">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="post-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="post-save-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit User Form -->
+    <div id="user-form-overlay" class="form-overlay">
+        <div class="form-container">
+            <div class="form-header">
+                <h3 id="user-form-title">Add User</h3>
+                <button class="close-form">&times;</button>
+            </div>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="user-name">Full Name</label>
+                    <input type="text" id="user-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Email</label>
+                    <input type="email" id="user-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Role</label>
+                    <select id="user-role" class="form-control">
+                        <option value="admin">Admin</option>
+                        <option value="editor">Editor</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-status">Status</label>
+                    <select id="user-status" class="form-control">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="user-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="user-save-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add/Edit Appointment Form -->
+    <div id="appointment-form-overlay" class="form-overlay">
+        <div class="form-container">
+            <div class="form-header">
+                <h3 id="appointment-form-title">Add Appointment</h3>
+                <button class="close-form">&times;</button>
+            </div>
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label for="appointment-name">Full Name</label>
+                    <input type="text" id="appointment-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-email">Email</label>
+                    <input type="email" id="appointment-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-phone">Phone</label>
+                    <input type="tel" id="appointment-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-service">Service</label>
+                    <select id="appointment-service" class="form-control">
+                        <option value="Oil Change">Oil Change</option>
+                        <option value="Tire Rotation">Tire Rotation</option>
+                        <option value="Brake Service">Brake Service</option>
+                        <option value="Engine Diagnostic">Engine Diagnostic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-date">Date</label>
+                    <input type="date" id="appointment-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-time">Time</label>
+                    <input type="time" id="appointment-time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="appointment-status">Status</label>
+                    <select id="appointment-status" class="form-control">
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="appointment-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="appointment-save-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data storage and management
+        const DataManager = {
+            // Initialize data from localStorage or use sample data
+            init: function() {
+                if (!localStorage.getItem('ffm_appointments')) {
+                    localStorage.setItem('ffm_appointments', JSON.stringify(sampleData.appointments));
+                }
+                
+                if (!localStorage.getItem('ffm_posts')) {
+                    localStorage.setItem('ffm_posts', JSON.stringify(sampleData.posts));
+                }
+                
+                if (!localStorage.getItem('ffm_users')) {
+                    localStorage.setItem('ffm_users', JSON.stringify(sampleData.users));
+                }
+                
+                if (!localStorage.getItem('ffm_messages')) {
+                    localStorage.setItem('ffm_messages', JSON.stringify(sampleData.messages));
+                }
+                
+                if (!localStorage.getItem('ffm_audit_log')) {
+                    localStorage.setItem('ffm_audit_log', JSON.stringify([]));
+                }
+            },
+            
+            // Get data with optional filtering and pagination
+            getData: function(type, filters = {}, page = 1, pageSize = 10) {
+                const data = JSON.parse(localStorage.getItem(`ffm_${type}`) || '[]');
+                
+                // Apply filters
+                let filteredData = data.filter(item => {
+                    for (let key in filters) {
+                        if (filters[key] && item[key] !== filters[key]) {
+                            return false;
+                        }
+                    }
+                    return true;
+                });
+                
+                // Apply search if provided
+                if (filters.search) {
+                    const searchTerm = filters.search.toLowerCase();
+                    filteredData = filteredData.filter(item => {
+                        return Object.values(item).some(value => 
+                            String(value).toLowerCase().includes(searchTerm)
+                        );
+                    });
+                }
+                
+                // Calculate pagination
+                const totalItems = filteredData.length;
+                const totalPages = Math.ceil(totalItems / pageSize);
+                const startIndex = (page - 1) * pageSize;
+                const paginatedData = filteredData.slice(startIndex, startIndex + pageSize);
+                
+                return {
+                    data: paginatedData,
+                    pagination: {
+                        currentPage: page,
+                        totalPages: totalPages,
+                        totalItems: totalItems,
+                        hasNext: page < totalPages,
+                        hasPrev: page > 1
+                    }
+                };
+            },
+            
+            // Add new item
+            addItem: function(type, item) {
+                const data = JSON.parse(localStorage.getItem(`ffm_${type}`) || '[]');
+                const newItem = {
+                    ...item,
+                    id: Date.now(), // Simple ID generation
+                    createdAt: new Date().toISOString()
+                };
+                
+                data.push(newItem);
+                localStorage.setItem(`ffm_${type}`, JSON.stringify(data));
+                
+                // Add to audit log
+                this.addAuditLog(`${type.slice(0, -1)}_created`, `Created new ${type.slice(0, -1)}: ${item.name || item.title}`);
+                
+                return newItem;
+            },
+            
+            // Update existing item
+            updateItem: function(type, id, updates) {
+                const data = JSON.parse(localStorage.getItem(`ffm_${type}`) || '[]');
+                const index = data.findIndex(item => item.id == id);
+                
+                if (index !== -1) {
+                    data[index] = { ...data[index], ...updates, updatedAt: new Date().toISOString() };
+                    localStorage.setItem(`ffm_${type}`, JSON.stringify(data));
+                    
+                    // Add to audit log
+                    this.addAuditLog(`${type.slice(0, -1)}_updated`, `Updated ${type.slice(0, -1)}: ${data[index].name || data[index].title}`);
+                    
+                    return data[index];
+                }
+                
+                return null;
+            },
+            
+            // Delete item
+            deleteItem: function(type, id) {
+                const data = JSON.parse(localStorage.getItem(`ffm_${type}`) || '[]');
+                const index = data.findIndex(item => item.id == id);
+                
+                if (index !== -1) {
+                    const deletedItem = data.splice(index, 1)[0];
+                    localStorage.setItem(`ffm_${type}`, JSON.stringify(data));
+                    
+                    // Add to audit log
+                    this.addAuditLog(`${type.slice(0, -1)}_deleted`, `Deleted ${type.slice(0, -1)}: ${deletedItem.name || deletedItem.title}`);
+                    
+                    return true;
+                }
+                
+                return false;
+            },
+            
+            // Add audit log entry
+            addAuditLog: function(action, description) {
+                const auditLog = JSON.parse(localStorage.getItem('ffm_audit_log') || '[]');
+                const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+                
+                auditLog.push({
+                    id: Date.now(),
+                    action: action,
+                    description: description,
+                    user: user.name,
+                    timestamp: new Date().toISOString()
+                });
+                
+                localStorage.setItem('ffm_audit_log', JSON.stringify(auditLog));
+            },
+            
+            // Get audit logs
+            getAuditLogs: function(limit = 50) {
+                const auditLog = JSON.parse(localStorage.getItem('ffm_audit_log') || '[]');
+                return auditLog.slice(-limit).reverse();
+            }
+        };
+
+        // Sample data for demonstration
+        const sampleData = {
+            appointments: [
+                { id: 1, name: "John Doe", email: "john@example.com", phone: "555-1234", service: "Oil Change", date: "2023-06-15", time: "10:00", status: "confirmed" },
+                { id: 2, name: "Jane Smith", email: "jane@example.com", phone: "555-5678", service: "Tire Rotation", date: "2023-06-16", time: "14:30", status: "pending" },
+                { id: 3, name: "Robert Johnson", email: "robert@example.com", phone: "555-9012", service: "Brake Service", date: "2023-06-17", time: "09:15", status: "completed" },
+                { id: 4, name: "Emily Davis", email: "emily@example.com", phone: "555-3456", service: "Engine Diagnostic", date: "2023-06-18", time: "11:45", status: "cancelled" }
+            ],
+            posts: [
+                { id: 1, title: "Summer Maintenance Tips", content: "Keep your car running smoothly during the hot summer months...", date: "2023-06-10", status: "published" },
+                { id: 2, title: "New Electric Models Coming Soon", content: "We're excited to announce that we'll be carrying the latest electric vehicles...", date: "2023-06-05", status: "published" },
+                { id: 3, title: "Winter Tire Guide", content: "Choosing the right tires for winter conditions...", date: "2023-05-28", status: "draft" }
+            ],
+            users: [
+                { id: 1, name: "Admin User", email: "admin@example.com", role: "admin", status: "active" },
+                { id: 2, name: "Content Editor", email: "editor@example.com", role: "editor", status: "active" },
+                { id: 3, name: "View Only", email: "viewer@example.com", role: "viewer", status: "inactive" }
+            ],
+            messages: []
+        };
+
+        // DOM Elements
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const logoutBtn = document.getElementById('logout-btn');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const contentPanels = document.querySelectorAll('.content-panel');
+        const userAvatar = document.getElementById('user-avatar');
+        const userName = document.getElementById('user-name');
+        const userRole = document.getElementById('user-role');
+        
+        // Stats elements
+        const appointmentsCount = document.getElementById('appointments-count');
+        const postsCount = document.getElementById('posts-count');
+        const usersCount = document.getElementById('users-count');
+        const messagesCount = document.getElementById('messages-count');
+        
+        // Table bodies
+        const appointmentsTbody = document.getElementById('appointments-tbody');
+        const postsTbody = document.getElementById('posts-tbody');
+        const usersTbody = document.getElementById('users-tbody');
+        const recentAppointments = document.getElementById('recent-appointments');
+        
+        // Form overlays
+        const postFormOverlay = document.getElementById('post-form-overlay');
+        const userFormOverlay = document.getElementById('user-form-overlay');
+        const appointmentFormOverlay = document.getElementById('appointment-form-overlay');
+        
+        // Form close buttons
+        const closeFormButtons = document.querySelectorAll('.close-form');
+        const cancelButtons = document.querySelectorAll('[id$="cancel-btn"]');
+        
+        // Add buttons
+        const addPostBtn = document.getElementById('add-post-btn');
+        const addUserBtn = document.getElementById('add-user-btn');
+        const addAppointmentBtn = document.getElementById('add-appointment-btn');
+        
+        // Forms
+        const postForm = document.getElementById('post-form');
+        const userForm = document.getElementById('user-form');
+        const appointmentForm = document.getElementById('appointment-form');
+        
+        // Form titles
+        const postFormTitle = document.getElementById('post-form-title');
+        const userFormTitle = document.getElementById('user-form-title');
+        const appointmentFormTitle = document.getElementById('appointment-form-title');
+        
+        // Confirmation dialog
+        const confirmationDialog = document.getElementById('confirmation-dialog');
+        const dialogTitle = document.getElementById('dialog-title');
+        const dialogMessage = document.getElementById('dialog-message');
+        const dialogCancel = document.getElementById('dialog-cancel');
+        const dialogConfirm = document.getElementById('dialog-confirm');
+        
+        // Search and filter
+        const appointmentSearch = document.getElementById('appointment-search');
+        const statusFilter = document.getElementById('status-filter');
+        
+        // Pagination
+        const appointmentsPagination = document.getElementById('appointments-pagination');
+        
+        // Current state
+        let currentPanel = 'dashboard';
+        let currentPage = {
+            appointments: 1
+        };
+        let currentFilters = {
+            appointments: {}
+        };
+        let currentEditId = null;
+
+        // Initialize dashboard
+        function initDashboard() {
+            // Initialize data
+            DataManager.init();
+            
+            // Load data
+            updateStats();
+            renderAppointments();
+            renderPosts();
+            renderUsers();
+            renderRecentAppointments();
+            
+            // Set current user
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || { name: 'Administrator', role: 'Admin' };
+            userName.textContent = currentUser.name;
+            userRole.textContent = currentUser.role;
+            userAvatar.textContent = currentUser.name.charAt(0);
+        }
+        
+        // Update dashboard stats
+        function updateStats() {
+            const appointments = JSON.parse(localStorage.getItem('ffm_appointments') || '[]');
+            const posts = JSON.parse(localStorage.getItem('ffm_posts') || '[]');
+            const users = JSON.parse(localStorage.getItem('ffm_users') || '[]');
+            const messages = JSON.parse(localStorage.getItem('ffm_messages') || '[]');
+            
+            appointmentsCount.textContent = appointments.length;
+            postsCount.textContent = posts.length;
+            usersCount.textContent = users.length;
+            messagesCount.textContent = messages.length;
+        }
+        
+        // Render appointments table
+        function renderAppointments() {
+            appointmentsTbody.innerHTML = '';
+            
+            const result = DataManager.getData('appointments', currentFilters.appointments, currentPage.appointments, 5);
+            const appointments = result.data;
+            
+            if (appointments.length === 0) {
+                appointmentsTbody.innerHTML = `
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-calendar-times"></i>
+                                <p>No appointments scheduled</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            appointments.forEach(appointment => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${appointment.name}</td>
+                    <td>${appointment.email}</td>
+                    <td>${appointment.phone}</td>
+                    <td>${appointment.service}</td>
+                    <td>${appointment.date} at ${appointment.time}</td>
+                    <td><span class="badge badge-${getStatusClass(appointment.status)}">${appointment.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" data-id="${appointment.id}" data-type="appointments"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" data-id="${appointment.id}" data-type="appointments"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                appointmentsTbody.appendChild(row);
+            });
+            
+            // Render pagination
+            renderPagination('appointments', result.pagination);
+        }
+        
+        // Render pagination
+        function renderPagination(type, pagination) {
+            const paginationElement = document.getElementById(`${type}-pagination`);
+            if (!paginationElement) return;
+            
+            paginationElement.innerHTML = '';
+            
+            if (pagination.totalPages <= 1) return;
+            
+            // Previous button
+            if (pagination.hasPrev) {
+                const prevBtn = document.createElement('button');
+                prevBtn.innerHTML = '&laquo; Prev';
+                prevBtn.addEventListener('click', () => {
+                    currentPage[type]--;
+                    if (type === 'appointments') renderAppointments();
+                });
+                paginationElement.appendChild(prevBtn);
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= pagination.totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.textContent = i;
+                pageBtn.classList.toggle('active', i === pagination.currentPage);
+                pageBtn.addEventListener('click', () => {
+                    currentPage[type] = i;
+                    if (type === 'appointments') renderAppointments();
+                });
+                paginationElement.appendChild(pageBtn);
+            }
+            
+            // Next button
+            if (pagination.hasNext) {
+                const nextBtn = document.createElement('button');
+                nextBtn.innerHTML = 'Next &raquo;';
+                nextBtn.addEventListener('click', () => {
+                    currentPage[type]++;
+                    if (type === 'appointments') renderAppointments();
+                });
+                paginationElement.appendChild(nextBtn);
+            }
+        }
+        
+        // Render posts table
+        function renderPosts() {
+            postsTbody.innerHTML = '';
+            
+            const posts = JSON.parse(localStorage.getItem('ffm_posts') || '[]');
+            
+            if (posts.length === 0) {
+                postsTbody.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="fas fa-newspaper"></i>
+                                <p>No posts created yet</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            posts.forEach(post => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${post.title}</td>
+                    <td>${post.content.substring(0, 60)}...</td>
+                    <td>${post.date}</td>
+                    <td><span class="badge badge-${post.status === 'published' ? 'success' : 'warning'}">${post.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" data-id="${post.id}" data-type="posts"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" data-id="${post.id}" data-type="posts"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                postsTbody.appendChild(row);
+            });
+        }
+        
+        // Render users table
+        function renderUsers() {
+            usersTbody.innerHTML = '';
+            
+            const users = JSON.parse(localStorage.getItem('ffm_users') || '[]');
+            
+            if (users.length === 0) {
+                usersTbody.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="fas fa-users"></i>
+                                <p>No users found</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td><span class="badge badge-${user.status === 'active' ? 'success' : 'danger'}">${user.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-edit" data-id="${user.id}" data-type="users"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" data-id="${user.id}" data-type="users"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                usersTbody.appendChild(row);
+            });
+        }
+        
+        // Render recent appointments for dashboard
+        function renderRecentAppointments() {
+            recentAppointments.innerHTML = '';
+            
+            const appointments = JSON.parse(localStorage.getItem('ffm_appointments') || '[]');
+            const recent = appointments.slice(0, 3);
+            
+            if (recent.length === 0) {
+                recentAppointments.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="fas fa-calendar-times"></i>
+                                <p>No recent appointments</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            recent.forEach(appointment => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${appointment.name}</td>
+                    <td>${appointment.service}</td>
+                    <td>${appointment.date}</td>
+                    <td><span class="badge badge-${getStatusClass(appointment.status)}">${appointment.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-view"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </td>
+                `;
+                recentAppointments.appendChild(row);
+            });
+        }
+        
+        // Helper function to get status class
+        function getStatusClass(status) {
+            switch(status) {
+                case 'pending': return 'warning';
+                case 'confirmed': return 'info';
+                case 'completed': return 'success';
+                case 'cancelled': return 'danger';
+                default: return 'info';
+            }
+        }
+        
+        // Show confirmation dialog
+        function showConfirmation(title, message, confirmCallback) {
+            dialogTitle.textContent = title;
+            dialogMessage.textContent = message;
+            confirmationDialog.classList.add('active');
+            
+            const confirmHandler = function() {
+                confirmCallback();
+                confirmationDialog.classList.remove('active');
+                dialogConfirm.removeEventListener('click', confirmHandler);
+            };
+            
+            dialogConfirm.addEventListener('click', confirmHandler);
+        }
+        
+        // Event Listeners
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication (for demo purposes)
+            if ((username === 'admin' && password === 'admin') || 
+                (username === 'guest' && password === 'guest')) {
+                
+                // Store user in localStorage
+                const currentUser = {
+                    name: username === 'admin' ? 'Administrator' : 'Guest User',
+                    role: username === 'admin' ? 'Admin' : 'Guest'
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Hide login, show dashboard
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                
+                // Initialize dashboard
+                initDashboard();
+            } else {
+                loginError.style.display = 'block';
+            }
+        });
+        
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            dashboardSection.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+        
+        mobileMenuToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+        });
+        
+        // Menu item click handler
+        menuItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all items
+                menuItems.forEach(i => i.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Hide all panels
+                contentPanels.forEach(panel => panel.classList.add('hidden'));
+                
+                // Show selected panel
+                const panelId = this.getAttribute('data-panel') + '-panel';
+                document.getElementById(panelId).classList.remove('hidden');
+                
+                // Update current panel
+                currentPanel = this.getAttribute('data-panel');
+                
+                // Close sidebar on mobile
+                if (window.innerWidth < 992) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+        
+        // Close form overlays
+        closeFormButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.form-overlay').classList.remove('active');
+                currentEditId = null;
+            });
+        });
+        
+        cancelButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.form-overlay').classList.remove('active');
+                currentEditId = null;
+            });
+        });
+        
+        // Close confirmation dialog
+        dialogCancel.addEventListener('click', function() {
+            confirmationDialog.classList.remove('active');
+        });
+        
+        // Add new post
+        addPostBtn.addEventListener('click', function() {
+            postFormTitle.textContent = 'Add Post';
+            postForm.reset();
+            postFormOverlay.classList.add('active');
+            currentEditId = null;
+        });
+        
+        postForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('post-title').value;
+            const content = document.getElementById('post-content').value;
+            const status = document.getElementById('post-status').value;
+            
+            if (currentEditId) {
+                // Update existing post
+                DataManager.updateItem('posts', currentEditId, {
+                    title,
+                    content,
+                    status,
+                    date: new Date().toISOString().split('T')[0]
+                });
+            } else {
+                // Add new post
+                DataManager.addItem('posts', {
+                    title,
+                    content,
+                    status,
+                    date: new Date().toISOString().split('T')[0]
+                });
+            }
+            
+            // Update UI
+            renderPosts();
+            updateStats();
+            
+            // Close form
+            postFormOverlay.classList.remove('active');
+            currentEditId = null;
+        });
+        
+        // Add new user
+        addUserBtn.addEventListener('click', function() {
+            userFormTitle.textContent = 'Add User';
+            userForm.reset();
+            userFormOverlay.classList.add('active');
+            currentEditId = null;
+        });
+        
+        userForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('user-name').value;
+            const email = document.getElementById('user-email').value;
+            const role = document.getElementById('user-role').value;
+            const status = document.getElementById('user-status').value;
+            
+            if (currentEditId) {
+                // Update existing user
+                DataManager.updateItem('users', currentEditId, {
+                    name,
+                    email,
+                    role,
+                    status
+                });
+            } else {
+                // Add new user
+                DataManager.addItem('users', {
+                    name,
+                    email,
+                    role,
+                    status
+                });
+            }
+            
+            // Update UI
+            renderUsers();
+            updateStats();
+            
+            // Close form
+            userFormOverlay.classList.remove('active');
+            currentEditId = null;
+        });
+        
+        // Add new appointment
+        addAppointmentBtn.addEventListener('click', function() {
+            appointmentFormTitle.textContent = 'Add Appointment';
+            appointmentForm.reset();
+            
+            // Set default date to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('appointment-date').value = tomorrow.toISOString().split('T')[0];
+            
+            appointmentFormOverlay.classList.add('active');
+            currentEditId = null;
+        });
+        
+        appointmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('appointment-name').value;
+            const email = document.getElementById('appointment-email').value;
+            const phone = document.getElementById('appointment-phone').value;
+            const service = document.getElementById('appointment-service').value;
+            const date = document.getElementById('appointment-date').value;
+            const time = document.getElementById('appointment-time').value;
+            const status = document.getElementById('appointment-status').value;
+            
+            if (currentEditId) {
+                // Update existing appointment
+                DataManager.updateItem('appointments', currentEditId, {
+                    name,
+                    email,
+                    phone,
+                    service,
+                    date,
+                    time,
+                    status
+                });
+            } else {
+                // Add new appointment
+                DataManager.addItem('appointments', {
+                    name,
+                    email,
+                    phone,
+                    service,
+                    date,
+                    time,
+                    status
+                });
+            }
+            
+            // Update UI
+            renderAppointments();
+            renderRecentAppointments();
+            updateStats();
+            
+            // Close form
+            appointmentFormOverlay.classList.remove('active');
+            currentEditId = null;
+        });
+        
+        // Edit and delete handlers
+        document.addEventListener('click', function(e) {
+            // Edit buttons
+            if (e.target.closest('.btn-edit')) {
+                const button = e.target.closest('.btn-edit');
+                const id = button.getAttribute('data-id');
+                const type = button.getAttribute('data-type');
+                
+                const data = JSON.parse(localStorage.getItem(`ffm_${type}`) || '[]');
+                const item = data.find(item => item.id == id);
+                
+                if (!item) return;
+                
+                currentEditId = id;
+                
+                if (type === 'posts') {
+                    postFormTitle.textContent = 'Edit Post';
+                    document.getElementById('post-title').value = item.title;
+                    document.getElementById('post-content').value = item.content;
+                    document.getElementById('post-status').value = item.status;
+                    postFormOverlay.classList.add('active');
+                } else if (type === 'users') {
+                    userFormTitle.textContent = 'Edit User';
+                    document.getElementById('user-name').value = item.name;
+                    document.getElementById('user-email').value = item.email;
+                    document.getElementById('user-role').value = item.role;
+                    document.getElementById('user-status').value = item.status;
+                    userFormOverlay.classList.add('active');
+                } else if (type === 'appointments') {
+                    appointmentFormTitle.textContent = 'Edit Appointment';
+                    document.getElementById('appointment-name').value = item.name;
+                    document.getElementById('appointment-email').value = item.email;
+                    document.getElementById('appointment-phone').value = item.phone;
+                    document.getElementById('appointment-service').value = item.service;
+                    document.getElementById('appointment-date').value = item.date;
+                    document.getElementById('appointment-time').value = item.time;
+                    document.getElementById('appointment-status').value = item.status;
+                    appointmentFormOverlay.classList.add('active');
+                }
+            }
+            
+            // Delete buttons
+            if (e.target.closest('.btn-delete')) {
+                const button = e.target.closest('.btn-delete');
+                const id = button.getAttribute('data-id');
+                const type = button.getAttribute('data-type');
+                
+                const data = JSON.parse(localStorage.getItem(`ffm_${type}`) || '[]');
+                const item = data.find(item => item.id == id);
+                
+                if (!item) return;
+                
+                showConfirmation(
+                    'Confirm Deletion',
+                    `Are you sure you want to delete this ${type.slice(0, -1)}? This action cannot be undone.`,
+                    function() {
+                        DataManager.deleteItem(type, id);
+                        
+                        // Update UI
+                        if (type === 'appointments') {
+                            renderAppointments();
+                            renderRecentAppointments();
+                        } else if (type === 'posts') {
+                            renderPosts();
+                        } else if (type === 'users') {
+                            renderUsers();
+                        }
+                        
+                        updateStats();
+                    }
+                );
+            }
+        });
+        
+        // Refresh data button
+        document.getElementById('refresh-data').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            
+            // Simulate data refresh
+            setTimeout(() => {
+                updateStats();
+                renderAppointments();
+                renderPosts();
+                renderUsers();
+                renderRecentAppointments();
+                
+                this.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+            }, 1000);
+        });
+        
+        // Export appointments button
+        document.getElementById('export-appointments').addEventListener('click', function() {
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+            
+            // Simulate export
+            setTimeout(() => {
+                alert('Appointments exported successfully!');
+                this.innerHTML = '<i class="fas fa-download"></i> Export';
+            }, 1500);
+        });
+        
+        // Search and filter handlers
+        appointmentSearch.addEventListener('input', function() {
+            currentFilters.appointments.search = this.value;
+            currentPage.appointments = 1;
+            renderAppointments();
+        });
+        
+        statusFilter.addEventListener('change', function() {
+            currentFilters.appointments.status = this.value || null;
+            currentPage.appointments = 1;
+            renderAppointments();
+        });
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const currentUser = localStorage.getItem('currentUser');
+            
+            if (currentUser) {
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                initDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
